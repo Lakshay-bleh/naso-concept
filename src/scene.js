@@ -152,11 +152,11 @@ function size(){const r=cv.getBoundingClientRect();w=Math.max(2,r.width|0);h=Mat
 new ResizeObserver(size).observe(cv);size()
 
 /* ---- what is happening ---- */
-let born=0,t0=0,tries=0,fireOn=false,run=null,lid=0,shut=true,last=performance.now(),phase='cold',said=-1,lv=0,slow=0,ft=[],alive=true
+let born=0,t0=0,tries=0,fireOn=false,run=null,lid=0,shut=true,last=performance.now(),phase='cold',said=-1,lv=0,slow=0,late=0,ft=[],alive=true
 const set=p=>{if(p!=phase){phase=p;ui.phase(p)}}
 function step(now){
   if(!t0)t0=last=now;const real=Math.max(0,(now-last)/1000),dt=Math.min(1,real);last=now;born=(now-t0)/1000;time.value=now/1000%600
-  if(tries<5&&born>.5){slow+=real;ft.push(real);if(slow>1){const a=ft.sort((x,y)=>x-y)[ft.length>>1];ft=[];slow=0;tries++;if(a>.026&&dpr>.5){dpr=Math.max(.5,dpr*(a>.1?.5:.7));size()}}}
+  if(tries<8&&born>1.2){slow+=real;ft.push(real);if(slow>1){const a=ft.sort((x,y)=>x-y)[ft.length>>1];ft=[];slow=0;tries++;late=a>.026?late+1:0;if(late>1&&dpr>.5){late=0;dpr=Math.max(.5,dpr*(a>.1?.5:.7));size()}}}
   const day=sm(born/1.8);sun.intensity=5.6*day;post.material.uniforms.dim.value=.25+.75*day
   heat.value=mix(heat.value,fireOn?1:0,1-Math.exp(-dt*(fireOn?3:4)));const fk=.82+.12*Math.sin(now*.011)+.1*Math.sin(now*.023+2)+.08*Math.sin(now*.041);fireL.intensity=heat.value*13*fk;fireL.position.x=-1.45+.05*Math.sin(now*.017)
   if(fireOn&&Math.random()<dt*2)puff(X0+.16,.95,1.55,0,.05,.5)
