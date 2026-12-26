@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Feed the still: unofficial Naso Profumi concept by Lakshay Jain (not affiliated)</title>
+<meta name="description" content="Unofficial concept by Lakshay Jain, not affiliated with Naso Profumi. Feed a copper attar still what you love to smell and see which perfume comes out.">
+<meta name="theme-color" content="#3d0a1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23265a8c'/%3E%3Cpath d='M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z' fill='%23f5a91c'/%3E%3C/svg%3E">
+<link rel="preload" href="./fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script>/* 3D needs a graphics card and a visitor who likes motion; everyone else gets the plain version. ?3d forces it */
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still/.test(location.search)){var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]3d/.test(location.search)});if(g&&g.getExtension('EXT_color_buffer_float')){document.documentElement.classList.add('live');(g=g.getExtension('WEBGL_lose_context'))&&g.loseContext()}}}catch(e){}</script>
+</head>
+<body>
+<p class="banner">Unofficial concept by Lakshay Jain. Not affiliated with Naso Profumi.</p>
+<main>
+<section class="house" data-is="cold">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A copper attar still. Arrow keys turn it."></canvas>
+  <picture id="flat"><source media="(orientation:portrait) and (max-width:900px)" srcset="./pics/still-tall.webp"><img src="./pics/still.webp" alt="A copper attar still: a clay furnace, a copper pot, a bamboo pipe and a bottle"></picture>
+  <div class="say"><h1>Feed the still.</h1><p id="line">Pick what you love to smell. Out comes the Naso perfume that has it.</p></div>
+  <button id="light" type="button">Light the fire</button>
+  <button id="snd" type="button" aria-pressed="true">Sound on</button>
+  <article id="label" aria-live="polite" hidden></article>
+  <div class="tray"><p id="hint">Put in the pot</p><div id="feed" role="group" aria-label="Put in the pot"></div><button id="again" type="button">Empty the pot</button></div>
+</section>
+<section class="all">
+  <h2>All fifteen on the shelf</h2>
+  <ul id="all"></ul>
+  <p>Can’t choose? Their <a href="https://www.nasoprofumi.com/products/c-a-m-p-i-o-n-e-sample-kit" target="_blank" rel="noopener">sample kit</a> lets you try 3 scents, 8 ml each.</p>
+</section>
+</main>
+<footer>
+  <p>Unofficial concept by Lakshay Jain, not affiliated with or endorsed by Naso Profumi. Nothing is sold here and nothing you do is recorded. Perfume names and notes are as listed on nasoprofumi.com on 27 December 2026. The still, the bottles and the oil colours are my own drawings, so the real ones look different. The real shop is <a href="https://www.nasoprofumi.com/">nasoprofumi.com</a>.</p>
+  <p><a href="https://lakshay-jain.vercel.app">lakshay-jain.vercel.app</a></p>
+</footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
