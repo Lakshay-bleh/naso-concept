@@ -18,8 +18,8 @@ function show(p){now=p;const more=match(picks).filter(q=>q!==p).slice(0,3)
   label.hidden=false;label.classList.remove('in');void label.offsetWidth;label.classList.add('in');is('done');$('#feed').scrollLeft=0}
 label.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){const p=PERFUMES.find(q=>q.id==b.dataset.p);live?.swap(p);show(p);label.querySelector('.shop').focus({preventScroll:true})}})
 
-function tray(){const ok=goesWith(picks);for(const b of $$('#feed button')){const k=b.dataset.k,on=picks.includes(k);b.setAttribute('aria-pressed',on);b.classList.toggle('no',!!picks.length&&!ok.has(k))}
-  const n=[...ok].filter(k=>!picks.includes(k)).length;$('#hint').textContent=!picks.length?'Put in the pot':n?'Add one more?':'Try another';history.replaceState(null,'',picks.length?'#'+picks.join('+'):location.pathname+location.search)}
+function tray(){const ok=goesWith(picks),n=[...ok].filter(k=>!picks.includes(k)).length;for(const b of $$('#feed button')){const k=b.dataset.k,on=picks.includes(k);b.setAttribute('aria-pressed',on);b.classList.toggle('no',!!picks.length&&!!n&&!ok.has(k))}
+  $('#hint').textContent=!picks.length?'Put in the pot':n?'Add one more?':'Try another';history.replaceState(null,'',picks.length?'#'+picks.join('+'):location.pathname+location.search)}
 function brew(){tray();label.hidden=true;if(!picks.length){now=null;line.textContent=IDLE;live?.empty();is('idle');return}
   const p=match(picks)[0];if(!live){show(p);return}live.brew(picks,p);is('feed')}
 $('#feed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;picks=picks.includes(k)?picks.filter(x=>x!=k):goesWith(picks).has(k)?[...picks,k]:[k];brew()})
